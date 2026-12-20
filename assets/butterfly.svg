@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Butterfly">
+  <defs>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9a9b7"/>
+      <stop offset="1" stop-color="#c47f98"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="43" cy="49" rx="31" ry="38" fill="url(#wing)" transform="rotate(-24 43 49)"/>
+  <ellipse cx="85" cy="49" rx="31" ry="38" fill="url(#wing)" transform="rotate(24 85 49)"/>
+  <ellipse cx="42" cy="91" rx="20" ry="25" fill="#efbdc7" transform="rotate(18 42 91)"/>
+  <ellipse cx="86" cy="91" rx="20" ry="25" fill="#efbdc7" transform="rotate(-18 86 91)"/>
+  <ellipse cx="64" cy="69" rx="8" ry="29" fill="#8f6475"/>
+  <circle cx="64" cy="38" r="7" fill="#8f6475"/>
+  <path d="M60 34 C52 20 47 18 42 16 M68 34 C76 20 81 18 86 16" fill="none" stroke="#8f6475" stroke-width="3" stroke-linecap="round"/>
+</svg>
