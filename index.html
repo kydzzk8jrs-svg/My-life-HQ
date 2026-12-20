@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8eef0">
+  <meta name="theme-color" content="#fbf7f3">
   <meta name="description" content="My Life HQ — your life, beautifully organized.">
-  <title>My Life HQ 🦋</title>
+  <title>My Life HQ</title>
   <link rel="icon" href="assets/butterfly.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="My Life HQ home">
+      <a class="brand" href="#" aria-label="My Life HQ home" data-go="home">
         <img src="assets/butterfly.svg" alt="" class="brand-mark">
         <span><strong>My Life HQ</strong><small>your life, beautifully organized</small></span>
       </a>
-      <nav aria-label="Main navigation">
-        <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
-        <button class="nav-link" data-page="planner">▦ <span>Planner</span></button>
-        <button class="nav-link" data-page="goals">✧ <span>Goals & dreams</span></button>
-        <button class="nav-link" data-page="journal">♡ <span>Journal</span></button>
-        <button class="nav-link" data-page="folders">▤ <span>My folders</span></button>
-        <button class="nav-link" data-page="wellness">❀ <span>Wellness</span></button>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-link" data-page="planner"><span class="nav-icon">▦</span>Planner</button>
+        <button class="nav-link" data-page="goals"><span class="nav-icon">✧</span>Goals</button>
+        <button class="nav-link" data-page="journal"><span class="nav-icon">♡</span>Journal</button>
+        <button class="nav-link" data-page="folders"><span class="nav-icon">▤</span>Folders</button>
+        <button class="nav-link" data-page="wellness"><span class="nav-icon">❀</span>Wellness</button>
       </nav>
       <div class="sidebar-note">A gentle reminder<br><b>You don't have to do it all at once.</b></div>
       <small class="sidebar-footer">MY LIFE HQ · YOUR LITTLE DIGITAL HOME</small>
@@ -31,69 +31,155 @@
     <main class="main">
       <header class="topbar">
         <div><p class="eyebrow" id="today-label">YOUR PERSONAL SPACE</p><h1 id="page-title">Welcome home</h1></div>
-        <div class="top-actions"><span class="date-pill" id="today-date"></span><button class="round-button" id="theme-toggle" title="Toggle soft night mode" aria-label="Toggle theme">☾</button></div>
+        <div class="top-actions">
+          <span class="date-pill" id="today-date"></span>
+          <button class="round-button" id="theme-toggle" title="Toggle soft night mode" aria-label="Toggle theme">☾</button>
+          <button class="round-button add-button" id="quick-add" title="Add something" aria-label="Add something">+</button>
+        </div>
       </header>
 
       <section class="page active" id="page-home">
-        <div class="welcome-card">
-          <div><span class="eyebrow light">A FRESH LITTLE START</span><h2>Make today<br><em>your own.</em></h2><p>One step, one page, one moment at a time.</p></div>
-          <img src="assets/butterfly.svg" alt="" class="hero-butterfly">
+        <div class="dashboard-tools">
+          <p>Make this space feel like yours.</p>
+          <button class="text-button" id="customize-dashboard" aria-pressed="false">Customize layout</button>
         </div>
-        <div class="section-heading"><div><p class="eyebrow">YOUR OVERVIEW</p><h2>A little look at today</h2></div></div>
-        <div class="stats-grid">
-          <article class="stat-card"><span>✧</span><small>Things to do</small><strong id="task-count">0</strong><p>Keep it manageable.</p></article>
-          <article class="stat-card"><span>♡</span><small>Goals in progress</small><strong id="goal-count">0</strong><p>Every small step counts.</p></article>
-          <article class="stat-card"><span>❀</span><small>Journal entries</small><strong id="entry-count">0</strong><p>Your thoughts, kept safe here.</p></article>
-        </div>
-        <div class="two-columns">
-          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">A GENTLE FOCUS</p><h3>Today's tasks</h3></div><button class="text-button" data-go="planner">See planner →</button></div>
+        <div class="home-dashboard" id="home-dashboard">
+          <article class="welcome-card home-section" data-home-section="welcome" draggable="false">
+            <div class="section-controls" aria-label="Move welcome card">
+              <button type="button" data-move="up" aria-label="Move welcome card up">↑</button>
+              <button type="button" data-move="down" aria-label="Move welcome card down">↓</button>
+            </div>
+            <div class="welcome-copy">
+              <span class="eyebrow light">A FRESH LITTLE START</span>
+              <h2>Make today<br><em>your own.</em></h2>
+              <p id="welcome-date">One step, one page, one moment at a time.</p>
+              <div class="welcome-actions">
+                <button class="outline-button" data-go="planner">＋ Add something</button>
+                <button class="outline-button" data-go="planner">Open planner →</button>
+              </div>
+            </div>
+            <img src="assets/butterfly.svg" alt="" class="hero-butterfly">
+          </article>
+
+          <div class="stats-grid home-section" data-home-section="stats" draggable="false">
+            <div class="section-controls" aria-label="Move overview">
+              <button type="button" data-move="up" aria-label="Move overview up">↑</button>
+              <button type="button" data-move="down" aria-label="Move overview down">↓</button>
+            </div>
+            <article class="stat-card"><span>✧</span><small>Things for today</small><strong id="task-count">0</strong><p>Keep it manageable.</p></article>
+            <article class="stat-card"><span>♡</span><small>Goals in progress</small><strong id="goal-count">0</strong><p>Every small step counts.</p></article>
+            <article class="stat-card"><span>❀</span><small>Pages you've written</small><strong id="entry-count">0</strong><p>Your thoughts, kept safe here.</p></article>
+          </div>
+
+          <article class="panel home-section" data-home-section="tasks" draggable="false">
+            <div class="section-controls" aria-label="Move today's tasks">
+              <button type="button" data-move="up" aria-label="Move today's tasks up">↑</button>
+              <button type="button" data-move="down" aria-label="Move today's tasks down">↓</button>
+            </div>
+            <div class="panel-heading"><div><p class="eyebrow">A GENTLE FOCUS</p><h2>Today's tasks</h2></div><button class="text-button" data-go="planner">See planner →</button></div>
             <form id="task-form" class="inline-form"><input id="task-input" maxlength="100" placeholder="Add a little task…" required><button class="primary-button" type="submit">Add</button></form>
             <ul id="task-list" class="simple-list"></ul>
           </article>
-          <article class="panel quote-panel"><span class="quote-flower">✿</span><p class="eyebrow">A NOTE TO YOURSELF</p><blockquote>“Small steps still move you forward.”</blockquote><p class="muted">You are allowed to grow at your own pace.</p></article>
+
+          <article class="panel home-section" data-home-section="upcoming" draggable="false">
+            <div class="section-controls" aria-label="Move coming-up list">
+              <button type="button" data-move="up" aria-label="Move coming-up list up">↑</button>
+              <button type="button" data-move="down" aria-label="Move coming-up list down">↓</button>
+            </div>
+            <div class="panel-heading"><div><p class="eyebrow">ON YOUR HORIZON</p><h2>Coming up</h2></div><button class="text-button" data-go="planner">Open planner →</button></div>
+            <ul id="upcoming-list" class="simple-list"></ul>
+          </article>
+
+          <article class="panel quote-panel home-section" data-home-section="quote" draggable="false">
+            <div class="section-controls" aria-label="Move note to yourself">
+              <button type="button" data-move="up" aria-label="Move note to yourself up">↑</button>
+              <button type="button" data-move="down" aria-label="Move note to yourself down">↓</button>
+            </div>
+            <span class="quote-flower">✿</span><p class="eyebrow">A NOTE TO YOURSELF</p>
+            <blockquote>“Make room for what makes you feel like you.”</blockquote>
+            <p class="muted">You don't have to do it all at once.</p>
+          </article>
+
+          <article class="panel home-section" data-home-section="goals" draggable="false">
+            <div class="section-controls" aria-label="Move goal progress">
+              <button type="button" data-move="up" aria-label="Move goal progress up">↑</button>
+              <button type="button" data-move="down" aria-label="Move goal progress down">↓</button>
+            </div>
+            <div class="panel-heading"><div><p class="eyebrow">LITTLE DREAMS, BIG HEART</p><h2>Goal progress</h2></div><button class="text-button" data-go="goals">See goals →</button></div>
+            <div id="home-goal-preview" class="goal-preview"></div>
+          </article>
+
+          <article class="panel home-section" data-home-section="folders" draggable="false">
+            <div class="section-controls" aria-label="Move favorite folders">
+              <button type="button" data-move="up" aria-label="Move favorite folders up">↑</button>
+              <button type="button" data-move="down" aria-label="Move favorite folders down">↓</button>
+            </div>
+            <div class="panel-heading"><div><p class="eyebrow">YOUR LITTLE WORLD</p><h2>Favorite folders</h2></div><button class="text-button" data-go="folders">All folders →</button></div>
+            <div id="home-folder-preview" class="folder-preview"></div>
+          </article>
         </div>
       </section>
 
       <section class="page" id="page-planner">
-        <div class="section-heading"><div><p class="eyebrow">PLAN WITH A LITTLE PEACE</p><h2>Your planner</h2></div></div>
+        <div class="page-intro"><p class="eyebrow">PLAN WITH A LITTLE PEACE</p><h2>Your planner</h2><p>Make room for what matters. Add tasks, events, and dates worth remembering.</p><button class="primary-button" data-focus="planner-task">＋ Add to planner</button></div>
         <article class="panel">
-          <h3>Add a task or reminder</h3>
+          <h2>Tasks and reminders</h2>
           <form id="planner-form" class="stack-form"><input id="planner-task" maxlength="120" placeholder="What would you like to remember?" required><div class="form-row"><input id="planner-date" type="date" required><button class="primary-button">Save to planner</button></div></form>
           <ul id="planner-list" class="simple-list"></ul>
         </article>
-        <p class="hint">This starter includes a simple task planner. Full calendar views and device notifications can be added in a later version.</p>
+        <p class="hint">Your planner is saved in this browser on this device.</p>
       </section>
 
       <section class="page" id="page-goals">
-        <div class="section-heading"><div><p class="eyebrow">DREAM IT, THEN TAKE A STEP</p><h2>Goals & dreams</h2></div></div>
+        <div class="page-intro"><p class="eyebrow">DREAM IT, THEN TAKE A STEP</p><h2>Goals &amp; dreams</h2><p>A place for your hopes, grounded in small and achievable actions.</p><button class="primary-button" data-focus="goal-input">＋ Add a goal</button></div>
         <article class="panel">
-          <h3>Add a goal</h3><form id="goal-form" class="inline-form"><input id="goal-input" maxlength="120" placeholder="A goal you're working towards…" required><button class="primary-button">Add goal</button></form>
+          <p class="eyebrow">YOUR NEXT CHAPTER</p><h2>Goals in progress</h2>
+          <form id="goal-form" class="inline-form"><input id="goal-input" maxlength="120" placeholder="A goal you're working towards…" required><button class="primary-button">Add goal</button></form>
           <ul id="goal-list" class="simple-list"></ul>
         </article>
-        <article class="panel soft-panel"><p class="eyebrow">MONTHLY INTENTION</p><h3>What would you like to make space for?</h3><textarea id="intention" rows="3" placeholder="This month, I want to focus on…"></textarea><button class="primary-button" id="save-intention">Save intention</button><span class="save-status" id="intention-status"></span></article>
+        <article class="panel vision-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PICTURES OF POSSIBILITY</p><h2>Vision board</h2></div>
+            <label class="primary-button upload-button" for="photo-input">＋ Add inspiration</label>
+            <input id="photo-input" class="visually-hidden" type="file" accept="image/*" capture="environment">
+          </div>
+          <p class="muted vision-hint">Choose a photo or take one with your device camera. Images stay in this browser.</p>
+          <div id="photo-gallery" class="photo-gallery"></div>
+          <div id="photo-empty" class="photo-empty"><strong>Gather what inspires you</strong><span>Add a hopeful thought or a photo to your vision board.</span></div>
+          <p id="photo-status" class="save-status" role="status"></p>
+        </article>
+        <article class="panel soft-panel"><p class="eyebrow">MONTHLY INTENTION</p><h2>What would you like to make space for?</h2><textarea id="intention" rows="3" placeholder="This month, I want to focus on…"></textarea><button class="primary-button" id="save-intention">Save intention</button><span class="save-status" id="intention-status"></span></article>
       </section>
 
       <section class="page" id="page-journal">
-        <div class="section-heading"><div><p class="eyebrow">A PAGE JUST FOR YOU</p><h2>Your journal</h2></div></div>
+        <div class="page-intro"><p class="eyebrow">A PAGE JUST FOR YOU</p><h2>Your journal</h2><p>Keep a little record of your days, feelings, and the things you're grateful for.</p><button class="primary-button" data-focus="journal-title">＋ New entry</button></div>
         <article class="panel"><form id="journal-form" class="stack-form"><input id="journal-title" maxlength="100" placeholder="Give this entry a title…" required><textarea id="journal-text" rows="6" placeholder="Write whatever is on your mind…" required></textarea><button class="primary-button">Save journal entry</button></form></article>
         <div id="journal-list" class="journal-grid"></div>
       </section>
 
       <section class="page" id="page-folders">
-        <div class="section-heading"><div><p class="eyebrow">KEEP YOUR LITTLE WORLD IN ORDER</p><h2>My folders</h2></div></div>
+        <div class="page-intro"><p class="eyebrow">KEEP YOUR LITTLE WORLD IN ORDER</p><h2>My folders</h2><p>A beautiful place for your notes, plans, photos and keepsakes.</p><button class="primary-button" data-focus="folder-input">＋ Create folder</button></div>
         <article class="panel"><form id="folder-form" class="inline-form"><input id="folder-input" maxlength="50" placeholder="Name a new folder…" required><button class="primary-button">Create folder</button></form><div id="folder-list" class="folder-grid"></div></article>
-        <p class="hint">This starter stores folder names. Photo covers and document uploads are not included yet.</p>
+        <p class="hint">Your folder names are saved in this browser.</p>
       </section>
 
       <section class="page" id="page-wellness">
-        <div class="section-heading"><div><p class="eyebrow">CARE FOR YOUR EVERYDAY</p><h2>Wellness & reset</h2></div></div>
-        <div class="two-columns"><article class="panel"><p class="eyebrow">A SMALL RESET</p><h3>My gentle checklist</h3><label class="check-row"><input type="checkbox"> Take a little break</label><label class="check-row"><input type="checkbox"> Have some water</label><label class="check-row"><input type="checkbox"> Stretch or step outside</label><label class="check-row"><input type="checkbox"> Prepare one thing for tomorrow</label></article>
+        <div class="page-intro"><p class="eyebrow">CARE FOR YOUR EVERYDAY</p><h2>Wellness &amp; reset</h2><p>Small ways to care for yourself, at your own pace.</p></div>
+        <div class="two-columns"><article class="panel"><p class="eyebrow">A SMALL RESET</p><h2>My gentle checklist</h2><label class="check-row"><input type="checkbox"> Take a little break</label><label class="check-row"><input type="checkbox"> Have some water</label><label class="check-row"><input type="checkbox"> Stretch or step outside</label><label class="check-row"><input type="checkbox"> Prepare one thing for tomorrow</label></article>
         <article class="panel quote-panel"><p class="eyebrow">REMEMBER</p><blockquote>Rest is part of making progress.</blockquote><p class="muted">Choose habits that support you, not rules that make life harder.</p></article></div>
       </section>
 
       <footer class="main-footer">Made for your plans, hopes and everyday moments <span>♡</span></footer>
     </main>
   </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+    <button class="nav-link" data-page="planner"><span class="nav-icon">▦</span><span>Planner</span></button>
+    <button class="nav-link" data-page="goals"><span class="nav-icon">✧</span><span>Goals</span></button>
+    <button class="nav-link" data-page="journal"><span class="nav-icon">♡</span><span>Journal</span></button>
+    <button class="nav-link" data-page="folders"><span class="nav-icon">▤</span><span>Folders</span></button>
+    <button class="nav-link" data-page="wellness"><span class="nav-icon">···</span><span>More</span></button>
+  </nav>
   <script src="app.js"></script>
 </body>
 </html>

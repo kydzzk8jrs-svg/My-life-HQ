@@ -19,20 +19,22 @@ GitHub's interface can change. If a menu is named differently, use GitHub's Page
 
 - Coordinated ivory, blush, beige and burgundy design
 - Butterfly branding and favicon
-- Responsive navigation
+- Responsive navigation with a fixed mobile tab bar
 - Simple tasks and dated planner reminders
 - Goals and monthly intention
 - Journal entries
 - Custom folder names
+- A reorderable home dashboard
+- Device photo uploads for the vision board (saved locally in IndexedDB)
 - Wellness checklist
 - Soft night theme
-- Local browser storage
+- Local browser storage for tasks, goals, entries, and dashboard layout; IndexedDB for photos
 
 ## Important limitations and privacy
 
-This is a starter website, not the complete feature set described in the larger app plan. It does **not** currently include user accounts, cloud sync, real device notifications, file/photo uploads, full calendar views, finance charts or cross-device backup.
+This is a starter website, not the complete feature set described in the larger app plan. It does **not** currently include user accounts, cloud sync, real device notifications, full calendar views, finance charts or cross-device backup. On supported mobile browsers, the vision-board photo picker may offer a camera option; device permissions and browser support determine whether direct camera capture is available.
 
-Tasks, goals, journal entries and folder names are stored in the browser's local storage on the device/browser being used. They do not automatically sync to another device. Clearing browser site data may erase them.
+Tasks, goals, journal entries, folder names and dashboard order are stored in local storage. Vision-board photos are saved in IndexedDB. All of this data stays in the current browser on the current device and does not automatically sync to another device or other people. Clearing browser site data may erase it.
 
 A GitHub Pages site from a public repository is publicly accessible. Do not put private journal entries, passwords, sensitive information or personal documents in the repository. The website itself does not send your local entries to GitHub, but anyone using your device/browser profile may be able to access them.
 
@@ -43,4 +45,4 @@ A GitHub Pages site from a public repository is publicly accessible. Do not put 
 - Add interactions in `app.js`.
 - Replace `assets/butterfly.svg` with your own icon if desired.
 
-Google Fonts are loaded from an external service; the site falls back to system fonts if unavailable.
+The design uses system font fallbacks and does not require external font services.
