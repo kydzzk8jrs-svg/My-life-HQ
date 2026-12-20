@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8eef0">
+  <meta name="description" content="My Life HQ — your life, beautifully organized.">
+  <title>My Life HQ 🦋</title>
+  <link rel="icon" href="assets/butterfly.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="My Life HQ home">
+        <img src="assets/butterfly.svg" alt="" class="brand-mark">
+        <span><strong>My Life HQ</strong><small>your life, beautifully organized</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
+        <button class="nav-link" data-page="planner">▦ <span>Planner</span></button>
+        <button class="nav-link" data-page="goals">✧ <span>Goals & dreams</span></button>
+        <button class="nav-link" data-page="journal">♡ <span>Journal</span></button>
+        <button class="nav-link" data-page="folders">▤ <span>My folders</span></button>
+        <button class="nav-link" data-page="wellness">❀ <span>Wellness</span></button>
+      </nav>
+      <div class="sidebar-note">A gentle reminder<br><b>You don't have to do it all at once.</b></div>
+      <small class="sidebar-footer">MY LIFE HQ · YOUR LITTLE DIGITAL HOME</small>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">YOUR PERSONAL SPACE</p><h1 id="page-title">Welcome home</h1></div>
+        <div class="top-actions"><span class="date-pill" id="today-date"></span><button class="round-button" id="theme-toggle" title="Toggle soft night mode" aria-label="Toggle theme">☾</button></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-card">
+          <div><span class="eyebrow light">A FRESH LITTLE START</span><h2>Make today<br><em>your own.</em></h2><p>One step, one page, one moment at a time.</p></div>
+          <img src="assets/butterfly.svg" alt="" class="hero-butterfly">
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR OVERVIEW</p><h2>A little look at today</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>✧</span><small>Things to do</small><strong id="task-count">0</strong><p>Keep it manageable.</p></article>
+          <article class="stat-card"><span>♡</span><small>Goals in progress</small><strong id="goal-count">0</strong><p>Every small step counts.</p></article>
+          <article class="stat-card"><span>❀</span><small>Journal entries</small><strong id="entry-count">0</strong><p>Your thoughts, kept safe here.</p></article>
+        </div>
+        <div class="two-columns">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">A GENTLE FOCUS</p><h3>Today's tasks</h3></div><button class="text-button" data-go="planner">See planner →</button></div>
+            <form id="task-form" class="inline-form"><input id="task-input" maxlength="100" placeholder="Add a little task…" required><button class="primary-button" type="submit">Add</button></form>
+            <ul id="task-list" class="simple-list"></ul>
+          </article>
+          <article class="panel quote-panel"><span class="quote-flower">✿</span><p class="eyebrow">A NOTE TO YOURSELF</p><blockquote>“Small steps still move you forward.”</blockquote><p class="muted">You are allowed to grow at your own pace.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="section-heading"><div><p class="eyebrow">PLAN WITH A LITTLE PEACE</p><h2>Your planner</h2></div></div>
+        <article class="panel">
+          <h3>Add a task or reminder</h3>
+          <form id="planner-form" class="stack-form"><input id="planner-task" maxlength="120" placeholder="What would you like to remember?" required><div class="form-row"><input id="planner-date" type="date" required><button class="primary-button">Save to planner</button></div></form>
+          <ul id="planner-list" class="simple-list"></ul>
+        </article>
+        <p class="hint">This starter includes a simple task planner. Full calendar views and device notifications can be added in a later version.</p>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="section-heading"><div><p class="eyebrow">DREAM IT, THEN TAKE A STEP</p><h2>Goals & dreams</h2></div></div>
+        <article class="panel">
+          <h3>Add a goal</h3><form id="goal-form" class="inline-form"><input id="goal-input" maxlength="120" placeholder="A goal you're working towards…" required><button class="primary-button">Add goal</button></form>
+          <ul id="goal-list" class="simple-list"></ul>
+        </article>
+        <article class="panel soft-panel"><p class="eyebrow">MONTHLY INTENTION</p><h3>What would you like to make space for?</h3><textarea id="intention" rows="3" placeholder="This month, I want to focus on…"></textarea><button class="primary-button" id="save-intention">Save intention</button><span class="save-status" id="intention-status"></span></article>
+      </section>
+
+      <section class="page" id="page-journal">
+        <div class="section-heading"><div><p class="eyebrow">A PAGE JUST FOR YOU</p><h2>Your journal</h2></div></div>
+        <article class="panel"><form id="journal-form" class="stack-form"><input id="journal-title" maxlength="100" placeholder="Give this entry a title…" required><textarea id="journal-text" rows="6" placeholder="Write whatever is on your mind…" required></textarea><button class="primary-button">Save journal entry</button></form></article>
+        <div id="journal-list" class="journal-grid"></div>
+      </section>
+
+      <section class="page" id="page-folders">
+        <div class="section-heading"><div><p class="eyebrow">KEEP YOUR LITTLE WORLD IN ORDER</p><h2>My folders</h2></div></div>
+        <article class="panel"><form id="folder-form" class="inline-form"><input id="folder-input" maxlength="50" placeholder="Name a new folder…" required><button class="primary-button">Create folder</button></form><div id="folder-list" class="folder-grid"></div></article>
+        <p class="hint">This starter stores folder names. Photo covers and document uploads are not included yet.</p>
+      </section>
+
+      <section class="page" id="page-wellness">
+        <div class="section-heading"><div><p class="eyebrow">CARE FOR YOUR EVERYDAY</p><h2>Wellness & reset</h2></div></div>
+        <div class="two-columns"><article class="panel"><p class="eyebrow">A SMALL RESET</p><h3>My gentle checklist</h3><label class="check-row"><input type="checkbox"> Take a little break</label><label class="check-row"><input type="checkbox"> Have some water</label><label class="check-row"><input type="checkbox"> Stretch or step outside</label><label class="check-row"><input type="checkbox"> Prepare one thing for tomorrow</label></article>
+        <article class="panel quote-panel"><p class="eyebrow">REMEMBER</p><blockquote>Rest is part of making progress.</blockquote><p class="muted">Choose habits that support you, not rules that make life harder.</p></article></div>
+      </section>
+
+      <footer class="main-footer">Made for your plans, hopes and everyday moments <span>♡</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
