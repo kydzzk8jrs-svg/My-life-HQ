@@ -374,7 +374,7 @@ dashboard.addEventListener("dragend", event => event.target.closest("[data-home-
 
 const now = new Date();
 $("today-date").textContent = now.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-$("today-label").textContent = `${now.toLocaleDateString(undefined, { weekday: "long" }).toUpperCase()} · YOUR PERSONAL SPACE`;
-$("welcome-date").textContent = `${now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} · One moment at a time.`;
+$("today-label").textContent = `${now.toLocaleDateString(undefined, { weekday: "long" }).toUpperCase()} · YOUR LITTLE RIVIERA`;
+$("welcome-date").textContent = `${now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} · A little moment just for you.`;
 $("planner-date").value = now.toISOString().slice(0, 10);
 render();

@@ -17,7 +17,7 @@ GitHub's interface can change. If a menu is named differently, use GitHub's Page
 
 ## Included in this starter
 
-- Coordinated ivory, blush, beige and burgundy design
+- Monaco Riviera-inspired ivory, blush, champagne and burgundy design
 - Butterfly branding and favicon
 - Responsive navigation with a fixed mobile tab bar
 - Simple tasks and dated planner reminders
